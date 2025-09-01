@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Moumita Das — Portfolio</title>
+  <meta name="description" content="Moumita Das — Backend Developer | Node.js • Express • MongoDB" />
+
+  <!-- Tailwind via CDN (for quick static use) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- GSAP for animations -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+
+  <!-- Custom styles -->
+  <link rel="stylesheet" href="assets/styles.css" />
+
+  <!-- Favicon (simple SVG data URL) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2240%22 fill=%22%23111827%22/></svg>">
+  
+
+</head>
+<body class="bg-gradient-to-b from-neutral-900 via-black to-slate-900 text-gray-200 antialiased">
+
+  <!-- NAV -->
+  <header class="sticky top-0 z-50 backdrop-blur-sm bg-black/30 border-b border-white/5">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-full flex items-center justify-center text-white font-semibold">
+            <img src="/assets/avatar.png" alt="">
+        </div>
+        <div class="text-sm">
+          <div class="font-medium">Moumita Das</div>
+          <div class="text-xs text-gray-400 -mt-0.5">Backend Developer</div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex gap-6 items-center text-sm">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#education" class="nav-link">Education</a>
+        <a href="#contact" class="nav-link">Contact</a>
+        <a href="assets/Moumita_Das.pdf" class="ml-3 inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white/6 border border-white/6 hover:bg-white/8 transition">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" class="opacity-90"><path d="M12 3v10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 11l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 21H3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Resume
+        </a>
+      </nav>
+
+      <!-- Mobile menu button -->
+      <div class="md:hidden">
+        <button id="menuBtn" class="p-2 rounded-md bg-white/6 border border-white/6">
+          <svg id="menuIcon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile nav -->
+    <div id="mobileNav" class="md:hidden hidden border-t border-white/5 bg-black/40">
+      <div class="px-6 py-4 flex flex-col gap-3">
+        <a href="#about" class="text-sm">About</a>
+        <a href="#projects" class="text-sm">Projects</a>
+        <a href="#experience" class="text-sm">Experience</a>
+        <a href="#education" class="text-sm">Education</a>
+        <a href="#contact" class="text-sm">Contact</a>
+        <a href="assets/Moumita_Das.pdf" class="text-sm mt-1 inline-block">Download Resume</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-6 py-12">
+
+    <!-- HERO -->
+    <section id="hero" class="min-h-[60vh] flex flex-col md:flex-row items-center gap-10">
+      <div class="w-full md:w-2/3">
+        <div class="badge inline-block px-3 py-1 rounded-full bg-gradient-to-r from-violet-500 to-indigo-500 text-xs font-medium">Hello, I'm</div>
+        <h1 class="mt-6 text-4xl md:text-5xl font-extrabold leading-tight tracking-tight">
+          Moumita Das
+        </h1>
+        <p class="mt-3 text-lg text-gray-300 max-w-2xl">
+          Enthusiastic backend developer focused on building RESTful APIs with <strong>Node.js</strong>, <strong>Express</strong>, and <strong>MongoDB</strong>. I build clean server-side architecture and dynamic EJS pages. Currently expanding into full-stack MERN.
+        </p>
+
+        <!-- Animated roles -->
+        <div class="mt-6 inline-flex items-center gap-3">
+          <div class="text-sm text-gray-400">I build:</div>
+          <div id="typeWrap" class="px-3 py-1 rounded-lg bg-white/6 border border-white/4 text-sm font-medium">
+            <span id="typed">REST APIs</span><span class="blink ml-1">|</span>
+          </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#projects" class="btn-primary">See Projects</a>
+          <a href="assets/Moumita_Das.pdf" class="btn-ghost">Download Resume</a>
+          <a href="#contact" class="btn-outline">Contact Me</a>
+        </div>
+
+        <!-- quick info cards -->
+        <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="glass p-4 rounded-xl">
+            <div class="text-sm text-gray-400">Location</div>
+            <div class="mt-1 font-medium">Kolkata, West Bengal</div>
+          </div>
+          <div class="glass p-4 rounded-xl">
+            <div class="text-sm text-gray-400">Email</div>
+            <div class="mt-1 font-medium">urbashidas444@gmail.com</div>
+          </div>
+          <div class="glass p-4 rounded-xl">
+            <div class="text-sm text-gray-400">Phone</div>
+            <div class="mt-1 font-medium">+91 62896 64372</div>
+          </div>
+        </div>
+      </div>
+
+     <div class="w-full md:w-1/3 flex items-center justify-center">
+  <!-- Card / avatar with subtle animation -->
+  <div class="w-64 h-64 rounded-2xl glass flex flex-col items-center justify-center p-6">
+    
+    <!-- Avatar image -->
+    <img src="/assets/moumita.jpg" 
+         alt="Moumita Das"
+         class="w-24 h-24 rounded-full object-cover shadow-lg border-2 border-purple-500" />
+
+    <div class="mt-4 text-center">
+      <div class="font-semibold">Moumita Das</div>
+      <div class="text-sm text-gray-400">Backend Developer</div>
+    </div>
+
+    <div class="mt-4 flex gap-3">
+      <a href="https://www.linkedin.com/in/moumita-das-a5614925b/" 
+         target="_blank" 
+         class="text-sm hover:text-purple-400 transition">LinkedIn</a>
+      <a href="https://github.com/MoumitaDevX/" 
+         target="_blank" 
+         class="text-sm hover:text-purple-400 transition">GitHub</a>
+    </div>
+  </div>
+</div>
+
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="mt-14">
+      <div class="section-title">About</div>
+      <div class="grid md:grid-cols-3 gap-6 mt-6">
+        <div class="md:col-span-2 glass p-6 rounded-xl">
+          <h3 class="font-semibold text-xl">Summary</h3>
+          <p class="mt-3 text-gray-300">
+            Enthusiastic and detail-oriented backend developer with practical experience in building RESTful APIs using Node.js, Express.js, and MongoDB. Proficient in developing dynamic web pages using EJS and implementing robust server-side logic. Currently focused on enhancing backend development skills through hands-on projects, while progressing toward full-stack MERN.
+          </p>
+
+          <h4 class="mt-6 font-semibold">Technical Skills</h4>
+          <div class="mt-3 flex flex-wrap gap-3">
+            <span class="skill">Node.js</span>
+            <span class="skill">Express.js</span>
+            <span class="skill">MongoDB</span>
+            <span class="skill">MySQL</span>
+            <span class="skill">EJS</span>
+            <span class="skill">HTML</span>
+            <span class="skill">CSS / Tailwind</span>
+            <span class="skill">Git / GitHub</span>
+            <span class="skill">Postman</span>
+          </div>
+        </div>
+
+        <aside class="glass p-6 rounded-xl">
+          <h4 class="font-semibold">Contact</h4>
+          <div class="mt-3 text-sm text-gray-300 space-y-2">
+            <div><strong>Email:</strong> urbashidas444@gmail.com</div>
+            <div><strong>Phone:</strong> +91 62896 64372</div>
+            <div><strong>LinkedIn:</strong> <a class="link" href="https://www.linkedin.com/in/moumita-das-a5614925b/" target="_blank">/moumita-das-a5614925b</a></div>
+            <div><strong>GitHub:</strong> <a class="link" href="https://github.com/MoumitaDevX/" target="_blank">MoumitaDevX</a></div>
+          </div>
+
+          <div class="mt-6">
+  <a href="assets/Moumita_Das.pdf"
+     class="inline-block w-full text-center px-4 py-3 rounded-xl 
+            bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 
+            text-white font-semibold shadow-lg shadow-indigo-500/30 
+            hover:scale-105 hover:shadow-xl hover:shadow-pink-500/40 
+            transition-transform duration-300 ease-in-out">
+    Download Resume
+  </a>
+</div>
+
+        </aside>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+  <section id="projects" class="py-16 bg-black text-white">
+  <div class="max-w-6xl mx-auto">
+    <h2 class="section-title">🚀 My Projects</h2>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mt-6">
+      
+      <!-- Blog App Node EJS -->
+      <div class="glass p-6 rounded-xl hover:scale-105 hover:shadow-xl transition-transform duration-300">
+        <h4 class="font-semibold text-indigo-400">blog-app-node-ejs</h4>
+        <div class="mt-2 text-gray-300 text-sm">
+          A basic blog management app using Node.js, Express.js, EJS, and Bootstrap 5. Implements full CRUD functionality without any database.
+        </div>
+        <div class="mt-4">
+          <a href="https://github.com/MoumitaDevX/blog-app-node-ejs" target="_blank" 
+             class="px-4 py-2 text-xs rounded-lg bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 hover:opacity-90">
+            View on GitHub
+          </a>
+        </div>
+      </div>
+
+      <!-- Find Recipe -->
+      <div class="glass p-6 rounded-xl hover:scale-105 hover:shadow-xl transition-transform duration-300">
+        <h4 class="font-semibold text-yellow-400">Find-recipe</h4>
+        <div class="mt-2 text-gray-300 text-sm">
+          A simple and intuitive web application that helps users discover delicious recipes based on ingredients they have at home.
+        </div>
+        <div class="mt-4">
+          <a href="https://github.com/MoumitaDevX/Find-recipe" target="_blank" 
+             class="px-4 py-2 text-xs rounded-lg bg-gradient-to-r from-yellow-400 to-orange-500 hover:opacity-90">
+            View on GitHub
+          </a>
+        </div>
+      </div>
+
+      <!-- To-do App -->
+      <div class="glass p-6 rounded-xl hover:scale-105 hover:shadow-xl transition-transform duration-300">
+        <h4 class="font-semibold text-purple-400">To-do-App</h4>
+        <div class="mt-2 text-gray-300 text-sm">
+          A simple and intuitive To-Do app that helps you organize tasks efficiently. Add and delete tasks with ease while staying productive!
+        </div>
+        <div class="mt-4">
+          <a href="https://github.com/MoumitaDevX/To-do-App" target="_blank" 
+             class="px-4 py-2 text-xs rounded-lg bg-gradient-to-r from-purple-500 to-pink-500 hover:opacity-90">
+            View on GitHub
+          </a>
+        </div>
+      </div>
+
+      <!-- Tic Tac Toe Game -->
+      <div class="glass p-6 rounded-xl hover:scale-105 hover:shadow-xl transition-transform duration-300">
+        <h4 class="font-semibold text-green-400">tic-tac-toe-game</h4>
+        <div class="mt-2 text-gray-300 text-sm">
+          A classic Tic-Tac-Toe game built using HTML, SCSS, and JavaScript. Play against a friend and enjoy interactive UI animations!
+        </div>
+        <div class="mt-4">
+          <a href="https://github.com/MoumitaDevX/tic-tac-toe-game" target="_blank" 
+             class="px-4 py-2 text-xs rounded-lg bg-gradient-to-r from-green-400 to-teal-500 hover:opacity-90">
+            View on GitHub
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="mt-14">
+      <div class="section-title">Experience</div>
+      <div class="mt-6 grid md:grid-cols-2 gap-6">
+        <div class="glass p-6 rounded-xl">
+          <h4 class="font-semibold">Frontend Developer Intern</h4>
+          <div class="text-sm text-gray-400">ARC Document Solutions — Kolkata</div>
+          <div class="mt-3 text-gray-300 text-sm">
+            <ul class="list-disc pl-5 space-y-2">
+              <li>Developed responsive websites using HTML, CSS, SCSS, Tailwind CSS, and JavaScript.</li>
+              <li>Contributed to ARC Facilities Live project using React and MUI components.</li>
+              <li>Collaborated via Git & Bitbucket for version control and code reviews.</li>
+            </ul>
+          </div>
+          <div class="mt-3 text-xs text-gray-400">June 2024 – Feb 2025</div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education" class="mt-14">
+      <div class="section-title">Education</div>
+      <div class="mt-6 grid md:grid-cols-2 gap-6">
+        <div class="glass p-6 rounded-xl">
+          <h4 class="font-semibold">Techno India University — BCA</h4>
+          <div class="text-sm text-gray-400">Aug 2021 – Aug 2024</div>
+          <div class="mt-2 text-gray-300">CGPA: 8.76/10</div>
+        </div>
+        <div class="glass p-6 rounded-xl">
+          <h4 class="font-semibold">Techno India University — MCA (Expected)</h4>
+          <div class="text-sm text-gray-400">Aug 2024 – Aug 2026 (Expected)</div>
+          <div class="mt-2 text-gray-300">SGPA: 7.52 (Till Now)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section id="certifications" class="mt-14">
+      <div class="section-title">Certifications</div>
+      <div class="mt-6 grid sm:grid-cols-2 gap-4">
+        <div class="glass p-4 rounded-xl">
+          <div class="font-medium">Frontend Development Certificate</div>
+          <div class="text-sm text-gray-400">Ardent Computech Pvt Ltd</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="mt-14">
+      <div class="section-title">Contact</div>
+      <div class="mt-6 grid md:grid-cols-2 gap-6">
+        <form class="glass p-6 rounded-xl" onsubmit="return contactSubmit(event)">
+          <label class="block text-sm text-gray-300">Your Name</label>
+          <input id="name" class="input mt-2" required />
+
+          <label class="block text-sm text-gray-300 mt-4">Email</label>
+          <input id="email" type="email" class="input mt-2" required />
+
+          <label class="block text-sm text-gray-300 mt-4">Message</label>
+          <textarea id="message" class="input mt-2 h-28" required></textarea>
+
+          <div class="mt-4 flex gap-3">
+            <button class="btn-primary" type="submit">Send</button>
+            <a class="btn-ghost" href="mailto:urbashidas444@gmail.com">Email Directly</a>
+          </div>
+          <p id="contactStatus" class="mt-3 text-xs text-green-300 hidden">Message ready to send (demo)</p>
+        </form>
+
+        <div class="glass p-6 rounded-xl">
+          <h4 class="font-semibold">Reach me</h4>
+          <p class="mt-3 text-gray-300">I’m available for backend and full-stack internships and junior roles. You can also reach me on LinkedIn or GitHub.</p>
+
+          <div class="mt-6 flex flex-col gap-2 text-sm">
+            <a class="link" href="https://www.linkedin.com/in/moumita-das-a5614925b/" target="_blank">LinkedIn</a>
+            <a class="link" href="https://github.com/MoumitaDevX/" target="_blank">GitHub</a>
+            <div class="text-gray-400">urbashidas444@gmail.com</div>
+            <div class="text-gray-400">+91 62896 64372</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="mt-16 text-center text-sm text-gray-500">
+      © <span id="year"></span> Moumita Das — Built with ❤️ • Node.js • Express • MongoDB
+    </footer>
+  </main>
+
+  <!-- Scripts -->
+  <script src="assets/scripts.js" defer></script>
+</body>
+</html>
